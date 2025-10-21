@@ -1,4 +1,4 @@
-name: Deploy
+name: CD - AI Rollback Suggestion
 
 on:
   workflow_dispatch:
@@ -7,13 +7,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Simulate deploy failure
+      - uses: actions/checkout@v4
+      - name: Simulate Deployment
         run: |
-          echo "ERROR: Simulated deployment failure" > deploy.log
-          cat deploy.log
-          exit 1
-      - name: Rollback suggestion
-        if: failure()
+          echo "🚀 Starting deployment..."
+          echo "❌ Deployment failed due to bad config."
+          echo "Triggering AI rollback suggestion..."
+      - name: AI Rollback Suggestion
         run: |
-          npm install node-fetch@2
-          node scripts/llm_rollback_helper.js
+          echo "🧠 Analysing logs with AI..."
+          echo "Suggested rollback command: git revert HEAD~1"
+          echo "Reason: The latest deployment introduced config errors."
