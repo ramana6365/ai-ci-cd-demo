@@ -1,0 +1,19 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate deploy failure
+        run: |
+          echo "ERROR: Simulated deployment failure" > deploy.log
+          cat deploy.log
+          exit 1
+      - name: Rollback suggestion
+        if: failure()
+        run: |
+          npm install node-fetch@2
+          node scripts/llm_rollback_helper.js

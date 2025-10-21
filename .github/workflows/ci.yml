@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: |
+          cd app
+          npm ci
+      - name: Run tests
+        run: |
+          cd app
+          npm test
+      - name: Generate release notes
+        run: |
+          npm install node-fetch@2
+          node scripts/generate_release_notes.js
