@@ -14,34 +14,13 @@ jobs:
       - name: Simulate Deployment
         run: |
           echo "🚀 Starting deployment..."
-          echo "❌ Deployment failed due to bad config." > deploy_log.txt
+          echo "❌ Deployment failed due to missing config in app.env" > deploy_log.txt
 
       - name: AI Rollback Suggestion
         run: |
+          npm init -y
           npm install node-fetch@2
-          node - <<'NODE'
-          import fetch from "node-fetch";
-          import fs from "fs";
+          node rollback.js
 
-          const apiKey = process.env.OPENAI_API_KEY;
-          const logs = fs.readFileSync("deploy_log.txt", "utf8");
-
-          const prompt = `Deployment failed with the following logs:\n${logs}\n
-          Suggest a rollback command and reason.`;
-
-          const response = await fetch("https://api.openai.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": \`Bearer \${apiKey}\`
-            },
-            body: JSON.stringify({
-              model: "gpt-4o-mini",
-              messages: [{ role: "user", content: prompt }]
-            })
-          });
-
-          const data = await response.json();
-          console.log("🧠 AI Rollback Suggestion:");
-          console.log(data.choices?.[0]?.message?.content || "No suggestion generated.");
-          NODE
+      - name: Display Rollback Suggestion
+        run: cat rollback_output.txt
