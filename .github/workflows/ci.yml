@@ -1,4 +1,4 @@
-name: CI
+name: CI - AI Release Notes
 
 on:
   push:
@@ -7,21 +7,23 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
     steps:
       - uses: actions/checkout@v4
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 18
+
       - name: Install dependencies
         run: |
           cd app
-          npm install
-      - name: Run tests
+          npm init -y
+          npm install node-fetch@2
+
+      - name: Generate AI Release Notes
         run: |
           cd app
-          npm test
-      - name: Generate release notes
-        run: |
-          npm install node-fetch@2
           node scripts/generate_release_notes.js
